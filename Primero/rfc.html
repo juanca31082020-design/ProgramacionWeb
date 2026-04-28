@@ -1,0 +1,33 @@
+<html>
+	<head>
+	<title>Entrada de datos y conversion</title>
+	</head>
+	
+	<body>
+		<script>
+      	    //Leer
+            var nombre = prompt("Escribe tu nombre:");
+            var paterno = prompt("Escribe tu apellido paterno:");
+            var materno = prompt("Escribe tu apellido materno:");
+            var fecha = prompt("Escribe tu fecha de nacimiento (AAAA-MM-DD):");
+	    
+	    //Letras
+            var parte1 = paterno.charAt(0).toUpperCase(); // Primera del paterno
+            var parte2 = paterno.charAt(1).toUpperCase(); // Segunda del paterno 
+            var parte3 = materno.charAt(0).toUpperCase(); // Primera del materno
+            var parte4 = nombre.charAt(0).toUpperCase();  // Primera del nombre
+
+            //Fecha
+            var anio = fecha.substring(2, 4);  // Toma el '02'
+            var mes  = fecha.substring(5, 7);  // Toma el '07'
+            var dia  = fecha.substring(8, 10); // Toma el '15'
+
+            
+            var rfc = parte1 + parte2 + parte3 + parte4 + anio + mes + dia;
+
+            document.write("<h1>Datos del Usuario</h1>");
+            document.write("<p>Nombre completo: " + nombre + " " + paterno + " " + materno + "</p>");
+            document.write("<p>RFC Generado: <strong>" + rfc + "</strong></p>");
+		</script>
+	</body>
+</html>

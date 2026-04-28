@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align: center;">
+
+    <h2>Instituto Tecnologico de Tehuacan</h2>
+    <h3>Programación Web I</h3>
+    <h3>Juan Carlos Gonzalez Romero</h3>
+    <br>
+
+    <h4>Juego: Adivina un número del 1 al 100</h4>
+    
+    <p>Escribe tu número: <input type="number" id="numeroUsuario"></p>
+    <button onclick="comprobar()">Adivinar</button>
+
+    <p id="mensaje"></p>
+
+    <script>
+        // 1. Generar el número aleatorio entre 1 y 100 al abrir la página
+        // Math.random() da un decimal. Al multiplicarlo por 100 y redondearlo, obtenemos de 1 a 100.
+        let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+        
+        // 2. Variable para llevar la cuenta de los intentos
+        let intentos = 0;
+
+        function comprobar() {
+            // Leer el número que escribió el usuario
+            let usuario = Number(document.getElementById("numeroUsuario").value);
+            
+            // Sumar 1 al contador de intentos
+            intentos = intentos + 1;
+
+            // Comparar los números
+            if (usuario === numeroSecreto) {
+                document.getElementById("mensaje").innerHTML = "¡Adivinaste!<br>Número de intentos realizados: " + intentos;
+            } else if (usuario > numeroSecreto) {
+                document.getElementById("mensaje").innerHTML = "Te pasaste. Llevas " + intentos + " intentos.";
+            } else if (usuario < numeroSecreto) {
+                document.getElementById("mensaje").innerHTML = "Te falta. Llevas " + intentos + " intentos.";
+            }
+        }
+    </script>
+
+</body>
+</html>

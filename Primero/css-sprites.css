@@ -1,0 +1,28 @@
+.css-sprite-W
+{
+background:url('css-sprite-combined.2.png') -1px -0px;
+width:35px;height:35px;
+display:inline-block;
+}
+
+.css-sprite-x
+{
+background:url('css-sprite-combined.2.png') -37px -1px;
+width:35px;height:34px;
+display:inline-block;
+}
+
+.css-sprite-y
+{
+background:url('css-sprite-combined.2.png') -73px -9px;
+width:40px;height:26px;
+display:inline-block;
+}
+
+.css-sprite-F
+{
+background:url('css-sprite-combined.2.png') -114px -0px;
+width:35px;height:35px;
+display:inline-block;
+}
+

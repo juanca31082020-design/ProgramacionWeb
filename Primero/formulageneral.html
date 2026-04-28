@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align: center;">
+
+    <h2>Instituto Tecnologico de Tehuacan</h2>
+    <h3>Programación Web I</h3>
+    <h3>Juan Carlos Gonzalez Romero</h3>
+    <br> <p>a: <input type="number" id="a"></p>
+    <p>b: <input type="number" id="b"></p>
+    <p>c: <input type="number" id="c"></p>
+    
+    <button onclick="calcular()">Calcular</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function calcular() {
+            // Leer los valores de las cajas y convertirlos a número
+            let a = Number(document.getElementById("a").value);
+            let b = Number(document.getElementById("b").value);
+            let c = Number(document.getElementById("c").value);
+
+            // Condición b) a no puede ser cero
+            if (a === 0) {
+                document.getElementById("resultado").innerHTML = "Error: 'a' no puede ser 0.";
+                return; // Detiene el programa
+            }
+
+            // Calcular el discriminante (b^2 - 4ac)
+            let discriminante = (b * b) - (4 * a * c);
+
+            // Condición a) el discriminante debe ser mayor a 0
+            if (discriminante > 0) {
+                let x1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+                let x2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+                
+                // Mostrar resultados
+                document.getElementById("resultado").innerHTML = "x1 = " + x1 + "<br>x2 = " + x2;
+            } else {
+                // Mostrar error si no es mayor a 0
+                document.getElementById("resultado").innerHTML = "Error: b² - 4ac no es mayor a 0.";
+            }
+        }
+    </script>
+
+</body>
+</html>

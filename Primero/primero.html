@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROGRAMACIÓN WEB</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ESTILOS GENERALES (Estilo Tarjeta) */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px 80px 20px; 
+            display: flex;
+            justify-content: center;
+            /* 👇 PUNTERO PRINCIPAL 👇 */
+            cursor: url('puntero.png'), auto; 
+        }
+
+        /* 👇 PUNTERO PARA ENLACES Y BOTONES 👇 */
+        a, .btn-enlace, #hcg-slide-prev, #hcg-slide-next, .hcg-slide-dot {
+            cursor: url('puntero-mano.png'), pointer; 
+        }
+
+        .contenedor-principal {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* TEXTOS Y ENCABEZADOS */
+        h1 { font-size: 24px; color: #2c3e50; margin-bottom: 5px; }
+        h2 { font-size: 18px; color: #555; margin-top: 0; margin-bottom: 5px; }
+        h3 { font-size: 16px; color: #777; font-weight: normal; margin-top: 0; }
+        hr { border: 0; border-top: 1px solid #eee; margin: 20px 0 30px 0; }
+        p { line-height: 1.6; font-size: 15px; color: #444; }
+        
+        .texto-justificado { text-align: justify; margin-top: 30px;}
+        .lista-carreras { text-align: left; display: inline-block; line-height: 1.6; padding-left: 20px; }
+
+        /* ESTILO DE LA TABLA */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            border-radius: 10px;
+            overflow: hidden; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+        th { background-color: #333; color: white; padding: 12px; font-size: 15px; }
+        td { padding: 12px; border-bottom: 1px solid #ddd; font-size: 14px; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #f9f9f9; }
+
+        /* ESTILOS DEL RELOJ (Ajustado para integrarse a la tarjeta) */
+        .contenedor-reloj {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0 20px 0; 
+        }
+
+        .reloj {
+            width: 200px; 
+            height: 200px;
+            border: 8px solid #333;
+            border-radius: 50%;
+            position: relative;
+            background-color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .reloj::after {
+            content: '';
+            position: absolute;
+            width: 12px; height: 12px;
+            background: #333;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .mano {
+            position: absolute;
+            bottom: 50%; left: 50%;
+            transform-origin: bottom;
+            background: #333;
+            transform: translateX(-50%) rotate(calc(var(--r) * 1deg));
+            border-radius: 5px;
+        }
+
+        #h { width: 6px; height: 50px; z-index: 3; }
+        #m { width: 4px; height: 75px; z-index: 2; }
+        #s { width: 2px; height: 85px; background: red; z-index: 1; }
+
+        .numero { position: absolute; font-weight: bold; font-size: 20px; color: #333; }
+        .n12 { top: 10px; left: 50%; transform: translateX(-50%); }
+        .n3  { right: 12px; top: 50%; transform: translateY(-50%); }
+        .n6  { bottom: 10px; left: 50%; transform: translateX(-50%); }
+        .n9  { left: 12px; top: 50%; transform: translateY(-50%); }
+
+        /* BOTÓN DE ENLACE */
+        .btn-enlace {
+            display: inline-block;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+        .btn-enlace:hover { background-color: #555; }
+
+        /* ESTILOS DEL MENÚ INFERIOR */
+        .menu-inferior {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background-color: #333; padding: 10px 20px; border-radius: 30px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.4); display: flex; gap: 15px; z-index: 1000;
+        }
+        .menu-inferior a {
+            color: white; text-decoration: none; font-size: 14px; padding: 5px 10px;
+            border-radius: 15px; transition: background-color 0.2s;
+        }
+        .menu-inferior a:hover { background-color: #555; }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor-principal">
+        
+        <h1>Tecnológico Nacional de México</h1>
+        <h2>Instituto Tecnológico de Tehuacán</h2>
+        <h3>Ingeniería en Sistemas Computacionales</h3>
+
+        <hr>
+
+        <div id="hcg-slider-1" class="hcg-slider">
+            <div class="hcg-slide-container">
+                <div class="hcg-slider-track"></div>
+                <a href="#" id="hcg-slide-prev">❮</a>
+                <a href="#" id="hcg-slide-next">❯</a>
+            </div>
+            <div class="hcg-slide-dot-control"></div>
+        </div>
+
+        <script>
+            function simpleSlider(selector, imagesList, options = {}) {
+                const slider = typeof selector === "string" ? document.querySelector(selector) : selector;
+                if (!slider || !Array.isArray(imagesList) || imagesList.length === 0) return null;
+
+                const { startIndex = 0, animationClass = "animated", autoplay = false, autoplayDelay = 3000, pauseOnHover = true } = options;
+                const track = slider.querySelector(".hcg-slider-track");
+                const dotsContainer = slider.querySelector(".hcg-slide-dot-control");
+                const prevBtn = slider.querySelector("#hcg-slide-prev");
+                const nextBtn = slider.querySelector("#hcg-slide-next");
+
+                let index = startIndex;
+                const total = imagesList.length;
+                let autoplayTimer = null;
+
+                track.innerHTML = imagesList.map(img => `
+                <a ${img.link ? `href="${img.link}" target="_blank"` : ""} class="hcg-slides ${animationClass}">
+                  <img src="${img.src}" alt="${img.alt || ""}">
+                </a>`).join("");
+
+                dotsContainer.innerHTML = imagesList.map((_, i) => `<a href="#" class="hcg-slide-dot" data-id="${i}"></a>`).join("");
+
+                const slides = slider.querySelectorAll(".hcg-slides");
+                const dots = slider.querySelectorAll(".hcg-slide-dot");
+
+                const showSlide = (i) => {
+                    index = (i + total) % total;
+                    slides.forEach((slide, idx) => {
+                        slide.style.display = idx === index ? "flex" : "none";
+                        dots[idx].classList.toggle("dot-active", idx === index);
+                    });
+                };
+
+                const startAutoplay = () => {
+                    if (!autoplay || autoplayTimer) return;
+                    autoplayTimer = setInterval(() => { showSlide(index + 1); }, autoplayDelay);
+                };
+
+                const stopAutoplay = () => {
+                    clearInterval(autoplayTimer);
+                    autoplayTimer = null;
+                };
+
+                prevBtn.addEventListener("click", e => { e.preventDefault(); showSlide(index - 1); });
+                nextBtn.addEventListener("click", e => { e.preventDefault(); showSlide(index + 1); });
+                dotsContainer.addEventListener("click", e => {
+                    const dot = e.target.closest(".hcg-slide-dot");
+                    if (!dot) return;
+                    e.preventDefault();
+                    showSlide(+dot.dataset.id);
+                });
+
+                if (pauseOnHover && autoplay) {
+                    slider.addEventListener("mouseenter", stopAutoplay);
+                    slider.addEventListener("mouseleave", startAutoplay);
+                }
+
+                showSlide(index);
+                startAutoplay();
+            }
+
+            const imagesList = [
+                { src: "T1.jpeg", alt: "Imagen 1" },
+                { src: "T2.jpeg", alt: "Imagen 2" },
+                { src: "T3.jpeg", alt: "Imagen 3" }
+            ];
+
+            const slider = simpleSlider("#hcg-slider-1", imagesList, {
+                autoplay: true,
+                autoplayDelay: 3000,
+                pauseOnHover: true
+            });
+        </script>
+
+        <p class="texto-justificado">Bienvenidos a mi nueva página. Mi nombre es <b>Juan Carlos</b>. En esta página encontrarás recursos propios de la asignatura de <b>Programación web</b> de la carrera de <u>Ing. en Sistemas Computacionales</u> del <i>Instituto Tecnológico de Tehuacán</i>.</p>
+        
+        <p>El Instituto Tecnológico de Tehuacán ofrece las siguientes carreras:</p>
+        
+        <ol class="lista-carreras">
+            <li>Ing. en sistemas computacionales</li>
+            <li>Ing. Industrial</li>
+            <li>Ing. Civil</li>
+            <li>Ing. Bioquímica</li>
+            <li>Ing. Mecatrónica</li>
+            <li>Ing. en Gestión Empresarial</li>
+            <li>Ing. Biomédica</li>
+            <li>Ing. Electrónica</li>
+            <li>Lic. en Administración</li>
+            <li>Contador Público</li>
+            <li>Maestría en Ingeniería</li>
+        </ol>
+
+        <table>
+            <tr>
+                <th>N.C.</th>
+                <th>Nombre</th>
+                <th>Especialidad</th>
+                <th>Edad</th>
+            </tr>
+            <tr>
+                <td>23360100</td>
+                <td>Juan Carlos</td>
+                <td>Ing. en Sistemas Computacionales</td>
+                <td>21</td>
+            </tr>
+            <tr>
+                <td>23360101</td>
+                <td>Cristian</td>
+                <td>Ing. en Sistemas Computacionales</td>
+                <td>22</td>
+            </tr>
+            <tr>
+                <td>23360102</td>
+                <td>Marco</td>
+                <td>Ing. en Sistemas Computacionales</td>
+                <td>21</td>
+            </tr>
+            <tr>
+                <td>23360103</td>
+                <td>Raúl</td>
+                <td>Ing. en Sistemas Computacionales</td>
+                <td>22</td>
+            </tr>
+        </table>
+
+        <div class="contenedor-reloj">
+            <div class="reloj">
+                <div class="numero n12">12</div>
+                <div class="numero n3">3</div>
+                <div class="numero n6">6</div>
+                <div class="numero n9">9</div>
+                <div class="mano" id="h"></div>
+                <div class="mano" id="m"></div>
+                <div class="mano" id="s"></div>
+            </div>
+        </div>
+
+        <script>
+            function actualizarReloj() {
+                const d = new Date();
+                const h = (d.getHours() % 12) * 30 + d.getMinutes() / 2;
+                const m = d.getMinutes() * 6;
+                const s = d.getSeconds() * 6;
+
+                document.getElementById('h').style.setProperty('--r', h);
+                document.getElementById('m').style.setProperty('--r', m);
+                document.getElementById('s').style.setProperty('--r', s);
+            }
+            setInterval(actualizarReloj, 1000);
+            actualizarReloj();
+        </script>
+
+        <a href="Formulario.html" class="btn-enlace">Ir al Formulario</a>
+        
+    </div>
+
+    <div class="menu-inferior">
+        <a href="formulageneral.html">Fórmula General</a>
+        <a href="rfc.html">Generador RFC</a>
+        <a href="adivinanumero.html">Adivina Número</a>
+    </div>
+
+</body>
+</html>
